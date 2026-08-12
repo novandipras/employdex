@@ -16,6 +16,8 @@ part 'widgets/employee_state_message.dart';
 class EmployeesPage extends StatefulWidget {
   const EmployeesPage({super.key});
 
+  static const routeName = '/';
+
   @override
   State<EmployeesPage> createState() => EmployeesPageState();
 }
@@ -43,14 +45,17 @@ class EmployeesPageState extends State<EmployeesPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const EmployeeAppBar(title: 'Daftar Karyawan'),
+    appBar: const EmployeeAppBar(
+      title: 'Daftar Karyawan',
+      showThemeToggle: true,
+    ),
     body: SafeArea(
       child: BlocConsumer<EmployeeBloc, BlocStatus>(
-        listenWhen: (_, current) =>
+        listenWhen: (previous, current) =>
             (current == BlocStatus.failure ||
                 current == BlocStatus.noInternet) &&
             context.read<EmployeeBloc>().employees.isNotEmpty,
-        listener: (context, _) {
+        listener: (context, state) {
           final message = context.read<EmployeeBloc>().errorMessage;
           if (message != null) {
             ScaffoldMessenger.of(

@@ -61,7 +61,7 @@ class EmployeeBloc extends BaseBloc<EmployeeEvent> {
       setLoadedOrEmpty(emit, isEmpty: _employees.isEmpty);
     } on NetworkException {
       setNoInternet(emit, _networkErrorMessage);
-    } catch (_) {
+    } on Object {
       setFailure(emit, _errorMessageForFailure);
     }
   }
@@ -90,7 +90,7 @@ class EmployeeBloc extends BaseBloc<EmployeeEvent> {
       setLoaded(emit);
     } on NetworkException {
       setNoInternet(emit, _networkErrorMessage);
-    } catch (_) {
+    } on Object {
       setFailure(emit, _errorMessageForFailure);
     }
   }
@@ -108,7 +108,7 @@ class EmployeeBloc extends BaseBloc<EmployeeEvent> {
     try {
       await _repository.saveFavoriteIds(favorites);
       setLoadedOrEmpty(emit, isEmpty: _employees.isEmpty);
-    } catch (_) {
+    } on Object {
       setFailure(emit, 'Favorit tidak dapat disimpan.');
     }
   }

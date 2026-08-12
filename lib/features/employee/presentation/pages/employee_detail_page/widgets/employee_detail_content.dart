@@ -142,58 +142,58 @@ class ProfileHeader extends StatelessWidget {
   final Employee employee;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(24),
-    decoration: BoxDecoration(
-      color: const Color(0xFFE7ECFF),
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: Column(
-      children: [
-        Hero(
-          tag: 'employee-${employee.id}',
-          child: SizedBox.square(
-            dimension: 144,
-            child: ClipOval(
-              child: ColoredBox(
-                color: Colors.white,
-                child: employee.image.isEmpty
-                    ? const Icon(
-                        Icons.person,
-                        size: 72,
-                        color: Color(0xFF3157D5),
-                      )
-                    : Image.network(
-                        employee.image,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => const Icon(
-                          Icons.person,
-                          size: 72,
-                          color: Color(0xFF3157D5),
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        children: [
+          Hero(
+            tag: 'employee-${employee.id}',
+            child: SizedBox.square(
+              dimension: 144,
+              child: ClipOval(
+                child: ColoredBox(
+                  color: colorScheme.surface,
+                  child: employee.image.isEmpty
+                      ? Icon(Icons.person, size: 72, color: colorScheme.primary)
+                      : Image.network(
+                          employee.image,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.person,
+                            size: 72,
+                            color: colorScheme.primary,
+                          ),
                         ),
-                      ),
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 18),
-        Text(
-          employee.fullName,
-          textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          employee.jobTitle,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.grey.shade700, fontSize: 16),
-        ),
-      ],
-    ),
-  );
+          const SizedBox(height: 18),
+          Text(
+            employee.fullName,
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            employee.jobTitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 16),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class DetailSection extends StatelessWidget {
@@ -207,7 +207,7 @@ class DetailSection extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(18),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(20),
     ),
     child: Column(
@@ -237,24 +237,31 @@ class DetailRow extends StatelessWidget {
   final String value;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 9),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 21, color: const Color(0xFF3157D5)),
-        const SizedBox(width: 12),
-        SizedBox(
-          width: 104,
-          child: Text(label, style: TextStyle(color: Colors.grey.shade600)),
-        ),
-        Expanded(
-          child: Text(
-            value,
-            style: const TextStyle(fontWeight: FontWeight.w600),
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 21, color: colorScheme.primary),
+          const SizedBox(width: 12),
+          SizedBox(
+            width: 104,
+            child: Text(
+              label,
+              style: TextStyle(color: colorScheme.onSurfaceVariant),
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+          Expanded(
+            child: Text(
+              value,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

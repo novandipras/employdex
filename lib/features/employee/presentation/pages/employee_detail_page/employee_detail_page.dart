@@ -20,7 +20,7 @@ class EmployeeDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) =>
+    create: (context) =>
         getIt<EmployeeDetailBloc>()..add(EmployeeDetailRequested(employeeId)),
     child: EmployeeDetailView(employeeId: employeeId),
   );
@@ -37,7 +37,7 @@ class EmployeeDetailView extends StatelessWidget {
       title: 'Detail Karyawan',
       actions: [
         BlocBuilder<EmployeeDetailBloc, BlocStatus>(
-          builder: (context, _) {
+          builder: (context, state) {
             final bloc = context.read<EmployeeDetailBloc>();
             if (bloc.employee == null) return const SizedBox(width: 48);
             return FavoriteButton(
@@ -50,10 +50,10 @@ class EmployeeDetailView extends StatelessWidget {
       ],
     ),
     body: BlocConsumer<EmployeeDetailBloc, BlocStatus>(
-      listenWhen: (_, current) =>
+      listenWhen: (previous, current) =>
           (current == BlocStatus.failure || current == BlocStatus.noInternet) &&
           context.read<EmployeeDetailBloc>().employee != null,
-      listener: (context, _) {
+      listener: (context, state) {
         final message = context.read<EmployeeDetailBloc>().errorMessage;
         if (message != null) {
           ScaffoldMessenger.of(

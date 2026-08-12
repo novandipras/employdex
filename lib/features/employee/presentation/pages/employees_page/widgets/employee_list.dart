@@ -51,7 +51,7 @@ class EmployeeList extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         itemCount:
             bloc.employees.length + (state == BlocStatus.loadingMore ? 1 : 0),
-        separatorBuilder: (_, _) => const SizedBox(height: 10),
+        separatorBuilder: (context, index) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
           if (index == bloc.employees.length) {
             return const Skeletonizer(child: EmployeeCardSkeleton());
@@ -75,8 +75,8 @@ class EmployeeListSkeleton extends StatelessWidget {
     child: ListView.separated(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       itemCount: 6,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (_, _) => const EmployeeCardSkeleton(),
+      separatorBuilder: (context, index) => const SizedBox(height: 10),
+      itemBuilder: (context, index) => const EmployeeCardSkeleton(),
     ),
   );
 }

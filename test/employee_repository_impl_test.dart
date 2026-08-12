@@ -19,7 +19,7 @@ void main() {
 
     test('memanggil endpoint list dengan limit dan skip', () async {
       final adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse(_usersResponse),
+        (options) => _jsonResponse(_usersResponse),
       );
       final repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
 
@@ -36,7 +36,7 @@ void main() {
 
     test('memanggil endpoint search API dengan keyword', () async {
       final adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse(_usersResponse),
+        (options) => _jsonResponse(_usersResponse),
       );
       final repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
 
@@ -52,7 +52,7 @@ void main() {
 
     test('memanggil endpoint detail dan memetakan nested model', () async {
       final adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse(_userResponse),
+        (options) => _jsonResponse(_userResponse),
       );
       final repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
 
@@ -65,7 +65,7 @@ void main() {
 
     test('menolak format response list dan detail yang tidak valid', () async {
       var adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse({'users': 'invalid'}),
+        (options) => _jsonResponse({'users': 'invalid'}),
       );
       var repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
       await expectLater(
@@ -74,7 +74,7 @@ void main() {
       );
 
       adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse({'name': 'invalid'}),
+        (options) => _jsonResponse({'name': 'invalid'}),
       );
       repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
       await expectLater(
@@ -100,7 +100,7 @@ void main() {
 
     test('memetakan HTTP error menjadi ServerException', () async {
       final adapter = FakeHttpClientAdapter(
-        (_) => _jsonResponse({'message': 'error'}, statusCode: 500),
+        (options) => _jsonResponse({'message': 'error'}, statusCode: 500),
       );
       final repository = EmployeeRepositoryImpl(_dio(adapter), preferences);
 
@@ -116,7 +116,7 @@ void main() {
       });
       preferences = await SharedPreferences.getInstance();
       final repository = EmployeeRepositoryImpl(
-        _dio(FakeHttpClientAdapter((_) => _jsonResponse({}))),
+        _dio(FakeHttpClientAdapter((options) => _jsonResponse({}))),
         preferences,
       );
 

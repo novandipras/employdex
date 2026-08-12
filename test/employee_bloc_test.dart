@@ -10,7 +10,7 @@ void main() {
   group('EmployeeBloc', () {
     test('memuat halaman pertama lalu halaman berikutnya', () async {
       final repository = FakeEmployeeRepository(
-        employeesHandler: (skip, _, _) async => EmployeePage(
+        employeesHandler: (skip, limit, query) async => EmployeePage(
           employees: sampleEmployees.skip(skip).take(2).toList(),
           total: sampleEmployees.length,
         ),
@@ -39,7 +39,7 @@ void main() {
 
     test('menghasilkan state empty saat API tidak memiliki data', () async {
       final repository = FakeEmployeeRepository(
-        employeesHandler: (_, _, _) async =>
+        employeesHandler: (skip, limit, query) async =>
             const EmployeePage(employees: [], total: 0),
       );
       final bloc = EmployeeBloc(repository);
@@ -101,7 +101,7 @@ void main() {
 
     test('pagination gagal mempertahankan data yang telah dimuat', () async {
       final repository = FakeEmployeeRepository(
-        employeesHandler: (skip, _, _) async => EmployeePage(
+        employeesHandler: (skip, limit, query) async => EmployeePage(
           employees: sampleEmployees.skip(skip).take(2).toList(),
           total: sampleEmployees.length,
         ),

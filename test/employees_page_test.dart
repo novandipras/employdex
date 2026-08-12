@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:employ_dex/core/errors/app_exception.dart';
+import 'package:employ_dex/core/theme/theme_controller.dart';
 import 'package:employ_dex/features/employee/domain/repositories/employee_repository.dart';
 import 'package:employ_dex/features/employee/presentation/bloc/employee_bloc/employee_bloc.dart';
 import 'package:employ_dex/features/employee/presentation/pages/employees_page/employees_page.dart';
@@ -8,6 +9,7 @@ import 'package:employ_dex/features/employee/presentation/widgets/favorite_butto
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import 'helpers/fake_employee_repository.dart';
@@ -30,10 +32,45 @@ void main() {
     expect(find.byIcon(Icons.favorite), findsOneWidget);
   });
 
+  testWidgets('tombol matahari dan bulan menyimpan pilihan dark mode', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final themeController = ThemeController(preferences);
+    addTearDown(themeController.dispose);
+
+    final repository = FakeEmployeeRepository();
+    final bloc = EmployeeBloc(repository)..add(const EmployeesRequested());
+    addTearDown(() => unawaited(bloc.close()));
+
+    await tester.pumpWidget(
+      ThemeControllerScope(
+        controller: themeController,
+        child: AnimatedBuilder(
+          animation: themeController,
+          builder: (context, child) => MaterialApp(
+            themeMode: themeController.themeMode,
+            home: BlocProvider.value(value: bloc, child: const EmployeesPage()),
+          ),
+        ),
+      ),
+    );
+    await _pumpFrames(tester);
+
+    expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.light_mode_rounded));
+    await tester.pump();
+
+    expect(preferences.getBool('is_dark_mode'), isTrue);
+    expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
+  });
+
   testWidgets('menampilkan skeleton saat daftar masih dimuat', (tester) async {
     final completer = Completer<EmployeePage>();
     final repository = FakeEmployeeRepository(
-      employeesHandler: (_, _, _) => completer.future,
+      employeesHandler: (skip, limit, query) => completer.future,
     );
     final bloc = EmployeeBloc(repository)..add(const EmployeesRequested());
     addTearDown(() => unawaited(bloc.close()));
@@ -58,7 +95,7 @@ void main() {
 
   testWidgets('menampilkan empty state', (tester) async {
     final repository = FakeEmployeeRepository(
-      employeesHandler: (_, _, _) async =>
+      employeesHandler: (skip, limit, query) async =>
           const EmployeePage(employees: [], total: 0),
     );
     await _pumpEmployeesPage(tester, repository);

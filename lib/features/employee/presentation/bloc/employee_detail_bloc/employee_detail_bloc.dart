@@ -31,7 +31,7 @@ class EmployeeDetailBloc extends BaseBloc<EmployeeDetailEvent> {
       setLoaded(emit);
     } on NetworkException {
       setNoInternet(emit, 'Koneksi terputus. Periksa internet lalu coba lagi.');
-    } catch (_) {
+    } on Object {
       setFailure(emit, 'Detail karyawan tidak dapat dimuat.');
     }
   }
@@ -50,7 +50,7 @@ class EmployeeDetailBloc extends BaseBloc<EmployeeDetailEvent> {
     try {
       await _repository.saveFavoriteIds(favorites);
       setLoaded(emit);
-    } catch (_) {
+    } on Object {
       _isFavorite = !_isFavorite;
       setFailure(emit, 'Favorit tidak dapat disimpan.');
     }
