@@ -16,13 +16,7 @@ class EmployeeCardSkeleton extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Nama Lengkap Karyawan'),
-                SizedBox(height: 6),
-                Text('Jabatan Karyawan'),
-                SizedBox(height: 8),
-                Text('DEPARTMENT'),
-              ],
+              children: [Text('Nama Lengkap Karyawan'), SizedBox(height: 6), Text('Jabatan Karyawan'), SizedBox(height: 8), Text('DEPARTMENT')],
             ),
           ),
           Icon(Icons.favorite_border),
@@ -33,11 +27,7 @@ class EmployeeCardSkeleton extends StatelessWidget {
 }
 
 class EmployeeCard extends StatelessWidget {
-  const EmployeeCard({
-    super.key,
-    required this.employee,
-    required this.isFavorite,
-  });
+  const EmployeeCard({super.key, required this.employee, required this.isFavorite});
 
   final Employee employee;
   final bool isFavorite;
@@ -52,14 +42,9 @@ class EmployeeCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () async {
-          await Navigator.of(context).pushNamed<void>(
-            EmployeeDetailPage.routeName,
-            arguments: employee.id,
-          );
+          await Navigator.of(context).pushNamed<void>(EmployeeDetailPage.routeName, arguments: employee.id);
           if (context.mounted) {
-            context.read<EmployeeBloc>().add(
-              const EmployeeFavoritesRefreshed(),
-            );
+            context.read<EmployeeBloc>().add(const EmployeeFavoritesRefreshed());
           }
         },
         child: Padding(
@@ -78,11 +63,7 @@ class EmployeeCard extends StatelessWidget {
                           : Image.network(
                               employee.image,
                               fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Icon(
-                                    Icons.person,
-                                    color: colorScheme.primary,
-                                  ),
+                              errorBuilder: (context, error, stackTrace) => Icon(Icons.person, color: colorScheme.primary),
                             ),
                     ),
                   ),
@@ -97,10 +78,7 @@ class EmployeeCard extends StatelessWidget {
                       employee.fullName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -112,22 +90,20 @@ class EmployeeCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       employee.department.toUpperCase(),
-                      style: TextStyle(
-                        color: colorScheme.primary,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: .4,
-                      ),
+                      style: TextStyle(color: colorScheme.primary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: .4),
+                    ),
+                    Text(
+                      employee.gender.toUpperCase(),
+                      style: TextStyle(color: colorScheme.primary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: .4),
+                    ),
+                    Text(
+                      employee.email.toUpperCase(),
+                      style: TextStyle(color: colorScheme.primary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: .4),
                     ),
                   ],
                 ),
               ),
-              FavoriteButton(
-                isFavorite: isFavorite,
-                onPressed: () => context.read<EmployeeBloc>().add(
-                  EmployeeFavoriteToggled(employee.id),
-                ),
-              ),
+              FavoriteButton(isFavorite: isFavorite, onPressed: () => context.read<EmployeeBloc>().add(EmployeeFavoriteToggled(employee.id))),
             ],
           ),
         ),

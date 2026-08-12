@@ -9,8 +9,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 part 'widgets/employee_card.dart';
+
 part 'widgets/employee_header.dart';
+
 part 'widgets/employee_list.dart';
+
 part 'widgets/employee_state_message.dart';
 
 class EmployeesPage extends StatefulWidget {
@@ -45,16 +48,11 @@ class EmployeesPageState extends State<EmployeesPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const EmployeeAppBar(
-      title: 'Daftar Karyawan',
-      showThemeToggle: true,
-    ),
+    appBar: const EmployeeAppBar(title: 'Daftar Karyawan', showThemeToggle: true),
     body: SafeArea(
       child: BlocConsumer<EmployeeBloc, BlocStatus>(
         listenWhen: (previous, current) =>
-            (current == BlocStatus.failure ||
-                current == BlocStatus.noInternet) &&
-            context.read<EmployeeBloc>().employees.isNotEmpty,
+            (current == BlocStatus.failure || current == BlocStatus.noInternet) && context.read<EmployeeBloc>().employees.isNotEmpty,
         listener: (context, state) {
           final bloc = context.read<EmployeeBloc>();
           final message = bloc.errorMessage;
@@ -62,10 +60,7 @@ class EmployeesPageState extends State<EmployeesPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(message),
-                action: SnackBarAction(
-                  label: 'Coba lagi',
-                  onPressed: () => bloc.add(const EmployeesRequested()),
-                ),
+                action: SnackBarAction(label: 'Coba lagi', onPressed: () => bloc.add(const EmployeesRequested())),
               ),
             );
           }
@@ -75,6 +70,18 @@ class EmployeesPageState extends State<EmployeesPage> {
           return Column(
             children: [
               const EmployeesHeader(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: GestureDetector(
+                    onTap: () {
+                      context.read<EmployeeBloc>().add(SorterRequested(isAscending: !bloc.sortIsAscending));
+                    },
+                    child: Text(bloc.sortIsAscending ? 'a-z' : 'z-a', style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                ),
+              ),
               Expanded(child: EmployeeList(state, bloc, _scrollController)),
             ],
           );

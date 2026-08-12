@@ -24,6 +24,12 @@ final class MoreEmployeesRequested extends EmployeeEvent {
   const MoreEmployeesRequested();
 }
 
+final class SorterRequested extends EmployeeEvent {
+  const SorterRequested ({this.isAscending = true}) ;
+
+  final bool isAscending;
+}
+
 final class EmployeeFavoriteToggled extends EmployeeEvent {
   const EmployeeFavoriteToggled(this.employeeId);
 
