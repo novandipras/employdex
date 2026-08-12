@@ -56,11 +56,18 @@ class EmployeesPageState extends State<EmployeesPage> {
                 current == BlocStatus.noInternet) &&
             context.read<EmployeeBloc>().employees.isNotEmpty,
         listener: (context, state) {
-          final message = context.read<EmployeeBloc>().errorMessage;
+          final bloc = context.read<EmployeeBloc>();
+          final message = bloc.errorMessage;
           if (message != null) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(message)));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(message),
+                action: SnackBarAction(
+                  label: 'Coba lagi',
+                  onPressed: () => bloc.add(const EmployeesRequested()),
+                ),
+              ),
+            );
           }
         },
         builder: (context, state) {

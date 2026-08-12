@@ -87,6 +87,27 @@ void main() {
     expect(find.text('Terjadi kesalahan'), findsOneWidget);
     expect(find.text('Detail karyawan tidak dapat dimuat.'), findsOneWidget);
   });
+
+  testWidgets('error refresh saat data tampil menampilkan tombol retry', (
+    tester,
+  ) async {
+    final repository = FakeEmployeeRepository(
+      detailEmployee: sampleEmployees.first,
+    );
+    await _pumpEmployeeDetailPage(tester, repository);
+
+    repository.detailError = const NetworkException();
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 300));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Coba lagi'), findsOneWidget);
+
+    repository.detailError = null;
+    tester.widget<SnackBarAction>(find.byType(SnackBarAction)).onPressed();
+    await tester.pumpAndSettle();
+
+    expect(repository.detailCalls, 3);
+  });
 }
 
 Future<void> _pumpEmployeeDetailPage(

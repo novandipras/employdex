@@ -14,7 +14,7 @@ Future<void> configureDependencies() async {
 
   getIt
     ..registerSingleton(preferences)
-    ..registerLazySingleton(_createDio)
+    ..registerLazySingleton(createDio)
     ..registerLazySingleton<EmployeeRepository>(
       () => EmployeeRepositoryImpl(getIt(), getIt()),
     )
@@ -22,7 +22,7 @@ Future<void> configureDependencies() async {
     ..registerFactory(() => EmployeeDetailBloc(getIt()));
 }
 
-Dio _createDio() {
+Dio createDio() {
   final dio = Dio(
     BaseOptions(
       baseUrl: 'https://dummyjson.com',

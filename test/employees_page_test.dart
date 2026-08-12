@@ -153,6 +153,30 @@ void main() {
     await _pumpFrames(tester);
     expect(repository.requests, hasLength(2));
   });
+
+  testWidgets('error saat data sudah tampil menampilkan tombol retry', (
+    tester,
+  ) async {
+    final repository = FakeEmployeeRepository(
+      employeesHandler: (skip, limit, query) async => EmployeePage(
+        employees: sampleEmployees.skip(skip).take(2).toList(),
+        total: sampleEmployees.length,
+      ),
+    );
+    final bloc = await _pumpEmployeesPage(tester, repository);
+
+    repository.listError = const NetworkException();
+    bloc.add(const MoreEmployeesRequested());
+    await _pumpFrames(tester);
+
+    expect(find.text('Coba lagi'), findsOneWidget);
+
+    repository.listError = null;
+    tester.widget<SnackBarAction>(find.byType(SnackBarAction)).onPressed();
+    await _pumpFrames(tester);
+
+    expect(repository.requests, hasLength(3));
+  });
 }
 
 Future<EmployeeBloc> _pumpEmployeesPage(

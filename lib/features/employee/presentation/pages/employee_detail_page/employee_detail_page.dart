@@ -54,11 +54,18 @@ class EmployeeDetailView extends StatelessWidget {
           (current == BlocStatus.failure || current == BlocStatus.noInternet) &&
           context.read<EmployeeDetailBloc>().employee != null,
       listener: (context, state) {
-        final message = context.read<EmployeeDetailBloc>().errorMessage;
+        final bloc = context.read<EmployeeDetailBloc>();
+        final message = bloc.errorMessage;
         if (message != null) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(message),
+              action: SnackBarAction(
+                label: 'Coba lagi',
+                onPressed: () => bloc.add(EmployeeDetailRequested(employeeId)),
+              ),
+            ),
+          );
         }
       },
       builder: (context, state) {
